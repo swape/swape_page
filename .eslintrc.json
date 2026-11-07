@@ -4,27 +4,15 @@
     "es6": true
   },
   "rules": {
-    "indent": [
-      "error",
-      "tab"
-    ],
-    "linebreak-style": [
-      "error",
-      "unix"
-    ],
-    "quotes": [
-      "error",
-      "single"
-    ],
+    "indent": ["error", "tab"],
+    "linebreak-style": ["error", "unix"],
+    "quotes": ["error", "single"],
     "semi": 0,
     "no-console": 0,
     "no-tabs": 0,
     "strict": 0,
     "wrap-iife": 0,
-    "comma-dangle": [
-      2,
-      "never"
-    ],
+    "comma-dangle": [2, "never"],
     "yoda": 0,
     "func-names": 0,
     "newline-per-chained-call": 0,
@@ -42,6 +30,5 @@
     "no-plusplus": 0,
     "operator-assignment": 0
   },
-  "globals": {
-  }
+  "globals": {}
 }

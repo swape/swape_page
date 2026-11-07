@@ -7,12 +7,19 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "author": "Alireza Balouch",
   "license": "ISC",
   "devDependencies": {
-    "sharp": "^0.34.5",
-    "astro": "^5.16.4"
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.7",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.5",
+    "typescript": "^6.0.3"
   }
 }
