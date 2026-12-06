@@ -1,62 +1,80 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import Icon, { type IconName } from '../components/Icon.astro'
+
+interface Row {
+  title: string
+  subtitle?: string
+  url: string
+  icon: IconName
+  color: string
+}
+
+const links: Row[] = [
+  { title: 'LinkedIn', url: 'https://www.linkedin.com/in/swape/', icon: 'linkedin', color: '#0a66c2' },
+  { title: 'GitHub', url: 'https://github.com/swape', icon: 'github', color: '#181717' },
+  { title: 'Email', subtitle: 'swape@swape.net', url: 'mailto:swape@swape.net', icon: 'email', color: '#34c759' },
+]
+
+const projects: Row[] = [
+  { title: 'Konserter', subtitle: 'Register your concerts (only in Norwegian)', url: 'https://konserter.swape.net/', icon: 'music', color: '#ff2d55' },
+  { title: 'Learn JS', subtitle: 'A JavaScript book by me 😊', url: 'https://js-book.swape.net/', icon: 'book', color: '#ff9500' },
+  { title: 'Brixit', subtitle: 'Draw and unleash your inner artist like it was the 1980s', url: 'https://brixit.swape.net/', icon: 'brush', color: '#af52de' },
+  { title: 'AI Usage', subtitle: 'Estimate your AI usage', url: 'https://ai-usage.swape.net/', icon: 'chart', color: '#007aff' },
+]
+
+const sections = [
+  { title: 'Find me on', rows: links },
+  { title: 'Projects', rows: projects },
+]
 ---
 
 <Layout>
-  <header>
-    <h1>Swape.net</h1>
-  </header>
+  <nav class="nav-bar" aria-hidden="true">
+    <span class="nav-title">Swape.net</span>
+  </nav>
+
   <main>
-    <p>Hi! This is where I put my stuff. Feel free to peak around.</p>
+    <h1 class="large-title">Swape.net</h1>
 
-    <p>
-      More info about me on &nbsp;
-      <a href="https://www.linkedin.com/in/swape/" rel="noopener" target="_blank">
-        LinkedIn <i class="material-icons">north_east</i>
-      </a>
-      &nbsp; and &nbsp;
-      <a href="https://github.com/swape" rel="noopener" target="_blank">
-        GitHub <i class="material-icons">north_east</i>
-      </a>
-      .
-    </p>
+    <section class="group profile">
+      <img class="avatar" src="/favicons/mstile-150x150.png" alt="" width="60" height="60" />
+      <div>
+        <p class="profile-name">Hi! 👋</p>
+        <p class="profile-text">This is where I put my stuff. Feel free to peek around.</p>
+      </div>
+    </section>
 
-    <h2>Projects:</h2>
-    <ol>
-      <li>
-        <a href="https://konserter.swape.net/" target="_blank">
-          Konserter
-        </a>
-        &nbsp;Register your concerts. (only in norwegian)
-      </li>
-      <li>
-        <a href="https://js-book.swape.net/" target="_blank">
-          Learn JS
-        </a>
-        &nbsp;A Javascript book by me 😊
-      </li>
-      <li>
-        <a href="https://brixit.swape.net/" target="_blank">
-          Brixit
-        </a>
-        &nbsp;Draw and unleash your inner artist like it was 1980s
-      </li>
-      <li>
-        <a href="https://ai-usage.swape.net/" target="_blank">
-          AI Usage
-        </a>
-        &nbsp;Estimate your AI-usage
-      </li>
-    </ol>
+    {sections.map((section) => (
+      <section>
+        <h2 class="group-header">{section.title}</h2>
+        <ul class="group" role="list">
+          {section.rows.map((row) => {
+            const external = row.url.startsWith('http')
+            return (
+              <li>
+                <a class="row" href={row.url} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+                  <span class="row-icon" style={`--tile: ${row.color}`}>
+                    <Icon name={row.icon} />
+                  </span>
+                  <span class="row-body">
+                    <span class="row-text">
+                      <span class="row-title">{row.title}</span>
+                      {row.subtitle && <span class="row-subtitle">{row.subtitle}</span>}
+                    </span>
+                    <Icon name={external ? 'north_east' : 'chevron'} class="row-accessory" />
+                  </span>
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+    ))}
   </main>
 
-  <footer role="contentinfo">
-    <div>&copy; Swape.net</div>
-    <div>
-      <a href="mailto:swape@swape.net" rel="noopener">
-        <i class="material-icons">email</i>
-      </a>
-    </div>
-    <div>Don't call me and I don't call you.</div>
+  <footer class="group-footer">
+    <p>&copy; Swape.net</p>
+    <p>Don't call me and I don't call you.</p>
   </footer>
 </Layout>
